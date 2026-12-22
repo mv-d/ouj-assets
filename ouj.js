@@ -9,7 +9,7 @@
     // رابط مجلد الصور بعد رفعه (لازم ينتهي بـ /)
     assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@7e8c883937544dbfef42a9d7af731090e4e33be7/assets/',
     // رقم منتج «صمّم مسباحك» ورابطه في متجرك
-    designId: '784248058', designUrl: '/p784248058',
+    designId: '784248058', designUrl: '/صمم-مسباحك/p784248058',
     // رابط منتج صندوق DIY (اتركه فاضي = زر «اسألنا عن الصندوق»)
     kitUrl: '',
     // رابط كل المنتجات، ومصدر المنتجات المعروضة: categories مع رقم القسم، أو latest
@@ -164,7 +164,7 @@
     var s = decode(), map = {}, syncing = false;
     FIELDS.forEach(function (f) {
       [].forEach.call(boxes, function (b) {
-        var l = b.querySelector('.s-product-options-option-label b, label b, label'); if (!l || norm(l.textContent) !== norm(f.name)) return;
+        var l = b.querySelector('.s-product-options-option-label b') || b.querySelector('label b') || b.querySelector('label'); if (!l || norm(l.textContent) !== norm(f.name)) return;
         var sel = b.querySelector('select'), items = {};
         if (sel) [].forEach.call(sel.options, function (o) { f.v.forEach(function (v) { if (match(o.textContent, v[1])) items[v[0]] = o; }); });
         else [].forEach.call(b.querySelectorAll('input[type=radio]'), function (r) {
