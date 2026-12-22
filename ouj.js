@@ -238,7 +238,7 @@
     var want = norm('صمّم مسباحك');
     function fix(i) { if (i.tagName === 'IMG' && norm(i.alt) === want && !i.dataset.oj) { i.dataset.oj = '1'; i.src = 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@a6af991f525a85d84dfab2b9a1bf03817363def9/assets/design.webp'; } }
     document.addEventListener('error', function (e) { if (e.target && e.target.tagName) fix(e.target); }, true);
-    [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth && i.getAttribute('src')) fix(i); });
+    [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth && !i.getAttribute('data-src')) fix(i); });
   }
   function run() {
     base(); fonts(); wait(header, 40); thumbs();

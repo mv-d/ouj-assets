@@ -158,3 +158,4 @@ body:not(.index) .store-footer{margin-top:56px!important}
 
 form.product-form salla-product-options:has(.oj-nat){background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
 form.product-form section:has(.oj-nat){display:none!important}
+.s-comments-product{background:#F3E8D5!important}
