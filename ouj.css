@@ -1,0 +1,144 @@
+/* ==========================================================
+   عوج OUJ — تنسيق متجر سلة
+   الصقه في: تصميم المتجر > تخصيص النسخة > تخصيص متقدم > CSS
+   ========================================================== */
+:root{
+  --oj-olive:#2E3830; --oj-deep:#232B25; --oj-gold:#C8A76A; --oj-ivory:#F5E9D6; --oj-sand:#E9DCC6;
+  --oj-ink:#2E3830; --oj-brown:#6A5330; --oj-mute:#D5C9B3;
+  --oj-font:'El Messiri','Segoe UI',Tahoma,sans-serif;
+  --color-primary:#C8A76A; --color-primary-dark:#B08E50; --color-primary-light:#DDC596; --color-primary-reverse:#2E3830;
+  --font-main:'El Messiri';
+}
+/* ---------- هيدر وفوتر سلة ---------- */
+.store-header,.store-header .top-navbar,.store-header .main-nav-container,.store-header .main-nav-container .inner{background:var(--oj-olive)!important;color:var(--oj-ivory)}
+.store-header .top-navbar{border-bottom:1px solid rgba(200,167,106,.18)}
+.store-header .main-nav-container{box-shadow:0 1px 0 rgba(200,167,106,.3)!important}
+@media(min-width:1024px){.store-header .main-menu>li>a{color:var(--oj-ivory)!important}.store-header .main-menu>li>a:hover{color:var(--oj-gold)!important}}
+.store-header .header-btn__icon,.store-header .sicon-menu,.store-header .s-user-menu-trigger,.store-header .s-cart-summary-wrapper{color:var(--oj-gold)!important}
+.store-footer,.store-footer__inner{background:var(--oj-deep)!important;color:var(--oj-mute)!important}
+.store-footer a,.store-footer .copyright-text{color:var(--oj-mute)!important}
+.store-footer h3{color:var(--oj-gold)!important}
+.store-footer a:hover{color:var(--oj-ivory)!important}
+
+/* ---------- أساس أقسام عوج ---------- */
+.oj,.oj *{box-sizing:border-box}
+.oj{font-family:var(--oj-font);color:var(--oj-ink);line-height:1.75;font-size:18px;text-align:start}
+.oj h1,.oj h2,.oj h3,.oj p,.oj ul,.oj fieldset{margin:0;padding:0;border:0;min-width:0}
+.oj ul{list-style:none}
+.oj img,.oj video{display:block;max-width:100%}
+.oj h2{font-size:clamp(32px,3.7vw,54px);line-height:1.3;font-weight:700;text-wrap:balance;letter-spacing:0}
+.oj h3{font-size:clamp(24px,2.2vw,32px);line-height:1.4;font-weight:700}
+.oj-w{width:min(1240px,100% - 48px);margin-inline:auto}
+.oj a{color:inherit}
+.oj button{font:inherit;color:inherit;cursor:pointer}
+.oj :focus-visible{outline:3px solid var(--oj-gold);outline-offset:3px}
+.oj .oj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 32px 0;border:0;border-radius:4px;background:var(--oj-gold);color:var(--oj-olive);font-weight:700;font-size:18px;text-decoration:none;transition:background .2s}
+.oj .oj-btn:hover{background:#DCC08A;color:var(--oj-olive)}
+.oj .oj-btn.oj-dark{background:var(--oj-olive);color:var(--oj-ivory)}
+.oj .oj-btn.oj-dark:hover{background:#1C231E}
+.oj .oj-lnk{display:inline-flex;align-items:center;min-height:54px;font-weight:600;text-decoration:underline;text-decoration-color:var(--oj-gold);text-decoration-thickness:2px;text-underline-offset:9px}
+.oj-row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+
+/* ---------- الهيرو ---------- */
+.oj-hero{position:relative;background:#23271B;color:var(--oj-ivory);overflow:hidden;display:grid;height:clamp(560px,50vw,820px)}
+.oj-hero video,.oj-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 78%}
+.oj-hero video,.oj-hero>img{left:-8%;-webkit-mask-image:linear-gradient(to left,transparent,#000 24%);mask-image:linear-gradient(to left,transparent,#000 24%)}
+.oj-hero:after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--oj-olive));pointer-events:none}
+.oj-hero .oj-w{position:relative;z-index:1;align-self:center}
+.oj-hero-t{width:min(36%,480px);display:flex;flex-direction:column;gap:22px;padding-bottom:40px}
+.oj .oj-hero h1{font-size:clamp(36px,3.9vw,58px);line-height:1.36;font-weight:700;color:var(--oj-gold)}
+.oj-hero h1 span{display:block}
+.oj-hero p{font-size:clamp(18px,1.4vw,21px);max-width:26em}
+@media(max-width:800px){
+  .oj-hero{height:auto;display:block;background:var(--oj-olive)}
+  .oj-hero video,.oj-hero>img{position:relative;left:0;-webkit-mask-image:none;mask-image:none;height:auto;aspect-ratio:4/4.1;object-position:26% 50%}
+  .oj-hero:after{inset:calc(min(100vw*1.025,100%) - 130px) 0 auto;height:131px}
+  .oj-hero-t{width:100%;padding:6px 0 60px;gap:18px}
+}
+
+/* ---------- السبحة: طبقات مصوّرة فوق بعض ---------- */
+.oj-stage{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;touch-action:manipulation}
+.oj-zoom{position:absolute;inset:0;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-origin:50% 50%}
+.oj-set{position:absolute;inset:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform-origin:50% 60%}
+.oj-set img{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;object-fit:contain}
+.oj-set.oj-out{opacity:0}
+.oj-stage.oj-can{cursor:zoom-in}.oj-stage.oj-in{cursor:zoom-out;touch-action:none}
+
+/* ---------- أزرار الاختيار ---------- */
+.oj-f{display:flex;flex-direction:column;gap:12px}
+.oj-f>.oj-l{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:19px}
+.oj-f>.oj-l span{font-weight:500;color:var(--oj-brown);font-size:17px}
+.oj-c{display:flex;flex-wrap:wrap;gap:10px}
+.oj .oj-c button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:3px 16px 0;background:transparent;border:1.5px solid rgba(46,56,48,.28);border-radius:4px;font-size:17px;font-weight:600;transition:border-color .2s,background .2s}
+.oj .oj-c button:hover{border-color:var(--oj-olive)}
+.oj .oj-c button[aria-pressed=true]{background:var(--oj-olive);border-color:var(--oj-olive);color:var(--oj-ivory)}
+.oj .oj-c button[disabled]{opacity:.42;text-decoration:line-through;cursor:not-allowed}
+.oj-c.oj-m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.oj .oj-c.oj-m button{flex-direction:column;gap:4px;padding:10px 4px 6px;min-height:104px}
+.oj-m img{width:58px;height:58px;object-fit:contain;margin-top:-3px}
+.oj-y{width:26px;height:26px;border-radius:50%;flex:none;margin-top:-4px;border:1px solid rgba(255,255,255,.35);background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 1.5px,transparent 1.5px 4px),var(--y)}
+@media(max-width:560px){.oj-c.oj-m{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- قسم صمّم مسباحك ---------- */
+.oj-make{background:var(--oj-sand);position:relative}
+.oj-make .oj-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:64px}
+.oj-make-t{display:flex;flex-direction:column;gap:28px}
+.oj-make-t>p{max-width:30em}
+@media(max-width:860px){.oj-make .oj-w{grid-template-columns:1fr;padding-block:52px 60px;gap:8px}.oj-make .oj-stage{order:2;max-width:480px;margin-inline:auto}.oj-make-t{display:contents}.oj-make-t>h2{order:0}.oj-make-t>p{order:1}.oj-make-t>.oj-f{order:3;margin-top:18px}.oj-make-t>.oj-row{order:4;margin-top:22px}}
+
+/* ---------- المجموعة ---------- */
+.oj-shop{background:var(--oj-olive);color:var(--oj-ivory);padding-block:92px}
+.oj-shop h2{color:var(--oj-gold)}
+.oj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;margin-bottom:36px}
+.oj-shop .s-slider-block__title,.oj-shop .s-products-slider-header{color:var(--oj-ivory)}
+.oj-shop .s-product-card-entry{background:var(--oj-ivory)!important;border-radius:4px!important;color:var(--oj-ink)!important;box-shadow:none!important}
+.oj-shop .s-product-card-content-title a,.oj-shop .s-product-card-price,.oj-shop .s-product-card-sale-price h4{color:var(--oj-ink)!important}
+@media(max-width:700px){.oj-shop{padding-block:64px}}
+
+/* الثيم القديم ما يلمع قبل التصميم الجديد؛ ولو تعطل الكود يرجع يظهر */
+body.index #main-content:not(.oj-on)>section{opacity:0;animation:oj-show 0s 3.5s forwards}
+@keyframes oj-show{to{opacity:1}}
+.oj .oj-soon{display:inline-block;align-self:flex-start;background:var(--oj-gold);color:var(--oj-olive);font-size:16px;font-weight:700;line-height:1;padding:9px 14px 6px;border-radius:4px}
+.oj h3 .oj-soon{margin-inline-start:14px;vertical-align:middle}
+
+/* ---------- الصندوق والتجمعات ---------- */
+.oj-duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--oj-deep);color:var(--oj-ivory);align-items:stretch}
+.oj-duo>img,.oj-duo>figure{width:100%;height:100%;object-fit:cover;min-height:460px;max-height:720px;margin:0}
+.oj-duo-t{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:56px clamp(24px,5vw,84px);max-width:660px}
+.oj-duo h2{color:var(--oj-gold)}
+.oj-ticks{display:grid;gap:8px;font-size:18px}
+.oj-ticks li{display:flex;gap:12px;align-items:center}
+.oj-ticks li:before{content:"";width:13px;height:13px;border-radius:50%;flex:none;margin-top:-5px;background:radial-gradient(circle at 34% 30%,#FFE2A6,#E9962A 42%,#9C4A0C)}
+.oj-flip{background:var(--oj-ivory);color:var(--oj-ink);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.oj-flip h2{color:var(--oj-ink)}
+.oj-flip>img{order:2}.oj-flip .oj-duo-t{justify-self:end}
+.oj-ev{display:grid;gap:0}
+.oj-ev li{padding:22px 0;border-top:1px solid rgba(46,56,48,.25);display:grid;gap:4px}
+.oj-ev li:last-child{border-bottom:1px solid rgba(46,56,48,.25)}
+@media(max-width:860px){.oj-duo,.oj-flip{grid-template-columns:1fr}.oj-duo>img{min-height:0;aspect-ratio:4/3;order:0!important}.oj-duo-t{padding:40px 24px 60px;justify-self:stretch!important}}
+
+/* ---------- قصتنا + الشريط الرمزي ---------- */
+.oj-story{background:var(--oj-olive);color:var(--oj-ivory);position:relative;overflow:hidden}
+.oj-story .oj-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:100px}
+.oj-story img{width:100%;-webkit-mask-image:radial-gradient(ellipse 78% 80% at 50% 48%,#000 62%,transparent 92%);mask-image:radial-gradient(ellipse 78% 80% at 50% 48%,#000 62%,transparent 92%)}
+.oj-story h2{color:var(--oj-gold)}
+.oj-story-t{display:flex;flex-direction:column;gap:22px}
+.oj-band{position:absolute;inset-block:0;inset-inline-start:0;width:46px;background-size:46px 230px;background-repeat:repeat-y;opacity:.5}
+@media(max-width:1380px){.oj-band{display:none}}
+@media(max-width:860px){.oj-story .oj-w{grid-template-columns:1fr;padding-block:64px}}
+
+/* ---------- صفحة المنتج: صمّم مسباحك ---------- */
+.oj-pdp{background:var(--oj-sand);border-radius:6px;position:sticky;top:96px;overflow:hidden}
+.oj .oj-tip,.oj-pdp .oj-tip{text-align:center;font-size:16px;color:var(--oj-brown);padding:2px 16px 14px}
+.oj-form{display:flex;flex-direction:column;gap:26px;margin:22px 0 28px}
+.oj-sum{font-size:17px;border-top:1px solid rgba(46,56,48,.22);padding-top:18px}
+.oj-nat{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important}
+
+/* ---------- شاشة التحميل: مسباح ---------- */
+.oj-load{position:fixed;inset:0;z-index:99999;background:var(--oj-olive);display:grid;place-items:center;transition:opacity .45s;animation:oj-bye .3s 2.6s forwards}
+.oj-load.oj-out{opacity:0;pointer-events:none}
+.oj-load svg{width:150px;height:auto;overflow:visible}
+.oj-load circle{fill:#4A5449;animation:oj-lit .01s forwards}
+@keyframes oj-lit{to{fill:#C8A76A}}
+@keyframes oj-bye{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.oj *,.oj-load,.oj-load *{transition:none!important;animation:none!important}.oj-load{display:none}}
