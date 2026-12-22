@@ -142,3 +142,7 @@ body.index #main-content:not(.oj-on)>section{opacity:0;animation:oj-show 0s 3.5s
 @keyframes oj-lit{to{fill:#C8A76A}}
 @keyframes oj-bye{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.oj *,.oj-load,.oj-load *{transition:none!important;animation:none!important}.oj-load{display:none}}
+
+/* الشعار ورابط «صمّم مسباحك» في الهيدر */
+.store-header .navbar-brand img.oj-logo{height:58px!important;max-height:58px!important;width:auto!important;max-width:none!important;object-fit:contain;border-radius:0!important;box-shadow:none!important;background:none!important}
+.store-header .main-menu>li.oj-nav>a{color:var(--oj-gold)!important;font-weight:700}

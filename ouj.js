@@ -7,7 +7,7 @@
   'use strict';
   var OUJ = {
     // رابط مجلد الصور بعد رفعه (لازم ينتهي بـ /)
-    assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@v1/assets/',
+    assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@7e8c883937544dbfef42a9d7af731090e4e33be7/assets/',
     // رقم منتج «صمّم مسباحك» ورابطه في متجرك
     designId: '784248058', designUrl: '/p784248058',
     // رابط منتج صندوق DIY (اتركه فاضي = زر «اسألنا عن الصندوق»)
