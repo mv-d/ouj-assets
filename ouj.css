@@ -146,3 +146,12 @@ body.index #main-content:not(.oj-on)>section{opacity:0;animation:oj-show 0s 3.5s
 /* الشعار ورابط «صمّم مسباحك» في الهيدر */
 .store-header .navbar-brand img.oj-logo{height:58px!important;max-height:58px!important;width:auto!important;max-width:none!important;object-fit:contain;border-radius:0!important;box-shadow:none!important;background:none!important}
 .store-header .main-menu>li.oj-nav>a{color:var(--oj-gold)!important;font-weight:700}
+
+.store-footer{margin-top:0!important}
+body:not(.index){background:#FAF4E9!important}
+body:not(.index) .store-footer{margin-top:56px!important}
+.store-footer .copyright-text p,.store-footer p{color:var(--oj-mute)!important}
+.store-header .s-cart-summary-total,.store-header .s-cart-summary-total *{color:var(--oj-ivory)!important}
+.store-header .s-user-menu-login-btn,.store-header .s-user-menu-login-btn svg,.store-header .s-user-menu-login-btn path{color:var(--oj-gold)!important;fill:var(--oj-gold)!important}
+.store-header .s-search-input,.store-header .s-search-container{color:var(--oj-ivory)}
+.store-header .s-search-input::placeholder{color:var(--oj-olive)!important;opacity:.8}

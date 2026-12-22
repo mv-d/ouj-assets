@@ -226,8 +226,15 @@
     if (OUJ.designUrl && !m.querySelector('.oj-nav')) m.insertBefore(el('<li class="oj-nav root-level"><a href="' + OUJ.designUrl + '"><span>صمّم مسباحك</span></a></li>'), m.firstChild);
     return true;
   }
+  // لو المتجر على رابط فرعي (مثل معاينة سلة) نضيفه للروابط
+  function base() {
+    var a = document.querySelector('.store-header .navbar-brand'), h = a && a.getAttribute('href') || '';
+    if (!/^https?:/.test(h)) return;
+    var b = new URL(h).pathname.replace(/\/+$/, '');
+    if (b) ['designUrl', 'shopUrl', 'kitUrl'].forEach(function (k) { if (OUJ[k].charAt(0) === '/' && OUJ[k].indexOf(b + '/') !== 0) OUJ[k] = b + OUJ[k]; });
+  }
   function run() {
-    fonts(); wait(header, 40);
+    base(); fonts(); wait(header, 40);
     if (isHome()) { loader(); var m = document.getElementById('main-content') || document.querySelector('main'); if (m) home(m); }
     else if (isDesign()) wait(product, 60);
   }
