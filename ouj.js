@@ -8,8 +8,8 @@
   var OUJ = {
     // رابط مجلد الصور بعد رفعه (لازم ينتهي بـ /)
     assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@7e8c883937544dbfef42a9d7af731090e4e33be7/assets/',
-    // رقم منتج «صمّم مسباحك» ورابطه في متجرك
-    designId: '784248058', designUrl: '/صمم-مسباحك/p784248058',
+    // رقم منتج «نسّق مسباحك» ورابطه في متجرك
+    designId: '784248058', designUrl: '/نسق-مسباحك/p784248058',
     // رابط منتج صندوق DIY (اتركه فاضي = زر «اسألنا عن الصندوق»)
     kitUrl: '',
     // رابط كل المنتجات، ومصدر المنتجات المعروضة: categories مع رقم القسم، أو latest
@@ -30,10 +30,9 @@
     { k: 'n', name: 'عدد الخرز', v: [['33', '33'], ['45', '45']] },
     { k: 'mm', name: 'حجم الخرزة', v: [['8', '8 مم'], ['10', '10 مم'], ['12', '12 مم']] },
     { k: 'thread', name: 'الخيط', v: [['dhahab', 'ذهبي', '#D0A65A'], ['fiddah', 'فضي', '#C4C8CA'], ['aswad', 'أسود', '#1B1B1D'], ['annabi', 'عنابي', '#7A1829']] },
-    { k: 'sp', name: 'الفواصل', v: [['same', 'من نفس الخامة'], ['dhahab', 'ذهبية', '#D9AC55'], ['fiddah', 'فضية', '#CBD0D2']] },
     { k: 'tas', name: 'الكركوشة', v: [['dhahab', 'ذهبية', '#D0A65A'], ['fiddah', 'فضية', '#C4C8CA'], ['aswad', 'سوداء', '#1B1B1D'], ['annabi', 'عنابية', '#7A1829'], ['zaiti', 'زيتية', '#46593F']] }
   ];
-  var DEF = { mat: 'faturan', n: '33', mm: '10', thread: 'dhahab', sp: 'dhahab', tas: 'dhahab' };
+  var DEF = { mat: 'faturan', n: '33', mm: '10', thread: 'dhahab', sp: 'same', tas: 'dhahab' };
   var KEYS = FIELDS.map(function (f) { return f.k; });
   var cfg = window.OUJ_CONFIG || {};
   for (var c in cfg) OUJ[c] = cfg[c];
@@ -109,12 +108,12 @@
       '<section class="oj-hero">' + (calm ? '<img src="' + A(small ? 'leopard-m.webp' : 'leopard.webp') + '" alt="النمر العربي">' :
         '<video muted playsinline autoplay preload="auto" poster="' + A(small ? 'leopard-m-first.webp' : 'leopard-first.webp') + '" aria-label="النمر العربي يمشي ثم يقف وينظر إليك" src="' + A(small ? 'leopard-m.mp4' : 'leopard.mp4') + '"></video>') +
       '<div class="oj-w"><div class="oj-hero-t"><h1><span>من العوجا </span><span>استلهمنا الاسم </span><span>ومن النمر العربي </span><span>استلهمنا الهيبة</span></h1>' +
-      '<p>مسابيح سعودية تختارها جاهزة، أو تصمّمها بنفسك من أول خرزة إلى الكركوشة.</p>' +
-      '<div class="oj-row"><a class="oj-btn" data-design>صمّم مسباحك</a><a class="oj-lnk" href="#oj-shop">شوف المجموعة</a></div></div></div></section>' +
+      '<p>مسابيح سعودية تختارها جاهزة، أو تنسّقها بنفسك من أول خرزة إلى الكركوشة.</p>' +
+      '<div class="oj-row"><a class="oj-btn" data-design>نسّق مسباحك</a><a class="oj-lnk" href="#oj-shop">شوف المجموعة</a></div></div></div></section>' +
 
       '<section class="oj-make" id="oj-make"><div class="oj-w"><div class="oj-make-t"><h2>مسباح فاتوران على ذوقك</h2>' +
-      '<p>غيّر الخيط والكركوشة وشوفه قدامك. وبعدها كمّل عدد الخرز وحجمه والفواصل.</p>' +
-      '<div class="oj-row"><a class="oj-btn oj-dark" data-design>كمّل التصميم</a></div></div><div class="oj-stage"></div></div></section>' +
+      '<p>غيّر الخيط والكركوشة وشوفه قدامك. وبعدها كمّل عدد الخرز وحجمه.</p>' +
+      '<div class="oj-row"><a class="oj-btn oj-dark" data-design>كمّل التنسيق</a></div></div><div class="oj-stage"></div></div></section>' +
 
       '<section class="oj-shop" id="oj-shop"><div class="oj-w"><div class="oj-head"><h2>زينة في المظهر وقيمة في الاقتناء</h2><a class="oj-lnk" href="' + OUJ.shopUrl + '">كل سبح الفاتوران</a></div>' +
       '<salla-products-slider source="' + OUJ.source + '"' + (OUJ.sourceValue ? " source-value='" + OUJ.sourceValue + "'" : '') + ' limit="8" slider-id="oj-products"></salla-products-slider>' +
@@ -157,7 +156,7 @@
     setTimeout(function () { o.classList.add('oj-out'); setTimeout(function () { o.remove(); }, 480); }, 1350);
   }
 
-  /* ---------- صفحة منتج «صمّم مسباحك» ---------- */
+  /* ---------- صفحة منتج «نسّق مسباحك» ---------- */
   function product() {
     var opts = document.querySelector('salla-product-options'); if (!opts || document.querySelector('.oj-form')) return !!opts;
     var boxes = opts.querySelectorAll('[data-option-id]'); if (!boxes.length) return false;
@@ -176,7 +175,7 @@
     function match(text, want) { var a = norm(text).replace(/\(.*$/, '').trim(), w = norm(want); return a === w || a.indexOf(w + ' ') === 0; }
     var frm = opts.closest('form'), note = frm && frm.querySelector('[name=notes]');
     if (frm && !note) { note = el('<input type="hidden" name="notes">'); frm.appendChild(note); }
-    // سلة تسمح بـ 100 تركيبة فقط، فالخيط والفواصل والكركوشة تنحفظ في ملاحظة المنتج
+    // سلة تسمح بـ 100 تركيبة فقط، فالخيط والكركوشة تنحفظ في ملاحظة المنتج
     function remember() { if (!note) return; note.value = KEYS.filter(function (k) { return !map[k] && k !== 'mat'; }).map(function (k) { return field(k).name + ': ' + label(k, s[k]); }).join('، '); }
     if (!map.n && !map.tas) return true; // المنتج ما فيه خياراتنا: نترك خيارات سلة كما هي
     function push(k) {
@@ -187,7 +186,7 @@
     }
     var stageBox = el('<div class="oj oj-pdp"><div class="oj-stage"></div><p class="oj-tip">اضغط على المسباح وشوفه عن قرب</p></div>');
     var st = new Stage(stageBox.firstChild, true), form = el('<div class="oj oj-form"></div>'), ui = {}, sum = el('<p class="oj-sum" aria-live="polite"></p>');
-    function text() { sum.textContent = 'مسباح ' + label('mat', s.mat) + '، ' + s.n + ' خرزة ' + label('mm', s.mm) + '، خيط ' + label('thread', s.thread) + '، فواصل ' + label('sp', s.sp) + '، وكركوشة ' + label('tas', s.tas) + '.'; }
+    function text() { sum.textContent = 'مسباح ' + label('mat', s.mat) + '، ' + s.n + ' خرزة ' + label('mm', s.mm) + '، خيط ' + label('thread', s.thread) + '، وكركوشة ' + label('tas', s.tas) + '.'; }
     function stock() { for (var k in map) if (ui[k]) [].forEach.call(ui[k].row.children, function (b) { b.disabled = !!map[k].items[b.dataset.v].disabled; }); }
     function changed(k) { push(k); remember(); st.show(s); text(); setTimeout(stock, 120); }
     KEYS.forEach(function (k) {
@@ -218,12 +217,12 @@
   function isHome() { var S = window.salla; try { if (S && S.url && S.url.is_page) return S.url.is_page('index'); } catch (e) { } return document.body.classList.contains('index') || /^\/(ar|en)?\/?$/.test(location.pathname); }
   function isDesign() { if (!OUJ.designId) return false; if (new RegExp('/p' + OUJ.designId + '(\\D|$)').test(location.pathname)) return true; return !!document.getElementById('product-' + OUJ.designId); }
   function wait(fn, n) { if (!fn() && n > 0) setTimeout(function () { wait(fn, n - 1); }, 200); }
-  // الهيدر: شعار عوج الذهبي، ورابط «صمّم مسباحك» أول القائمة
+  // الهيدر: شعار عوج الذهبي، ورابط «نسّق مسباحك» أول القائمة
   function header() {
     [].forEach.call(document.querySelectorAll('.store-header .navbar-brand img'), function (i) { if (i.src.indexOf('logo.webp') < 0) { i.removeAttribute('srcset'); i.removeAttribute('data-src'); i.src = A('logo.webp'); i.classList.add('oj-logo'); } });
     var m = document.querySelector('.store-header .main-menu');
     if (!m) return false;
-    if (OUJ.designUrl && !m.querySelector('.oj-nav')) m.insertBefore(el('<li class="oj-nav root-level"><a href="' + OUJ.designUrl + '"><span>صمّم مسباحك</span></a></li>'), m.firstChild);
+    if (OUJ.designUrl && !m.querySelector('.oj-nav')) m.insertBefore(el('<li class="oj-nav root-level"><a href="' + OUJ.designUrl + '"><span>نسّق مسباحك</span></a></li>'), m.firstChild);
     return true;
   }
   // لو المتجر على رابط فرعي (مثل معاينة سلة) نضيفه للروابط
@@ -235,8 +234,8 @@
   }
   // لين ترفع صورة المنتج في سلة: نعرض صورة المسباح بدل الصورة المكسورة
   function thumbs() {
-    var want = norm('صمّم مسباحك');
-    function fix(i) { if (i.tagName === 'IMG' && norm(i.alt) === want && !i.dataset.oj) { i.dataset.oj = '1'; i.src = 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@a6af991f525a85d84dfab2b9a1bf03817363def9/assets/design.webp'; } }
+    var want = norm('نسّق مسباحك');
+    function fix(i) { if (i.tagName === 'IMG' && norm(i.alt) === want && !i.dataset.oj) { i.dataset.oj = '1'; i.src = 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@c20960647d9634327eedf5cb028198538f47da26/assets/nassiq.jpg'; } }
     document.addEventListener('error', function (e) { if (e.target && e.target.tagName) fix(e.target); }, true);
     [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth && !i.getAttribute('data-src')) fix(i); });
   }
