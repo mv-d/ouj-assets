@@ -220,9 +220,9 @@
   // الهيدر: شعار عوج الذهبي، ورابط «نسّق مسباحك» أول القائمة
   function header() {
     [].forEach.call(document.querySelectorAll('.store-header .navbar-brand img'), function (i) { if (i.src.indexOf('logo.webp') < 0) { i.removeAttribute('srcset'); i.removeAttribute('data-src'); i.src = A('logo.webp'); i.classList.add('oj-logo'); } });
-    var m = document.querySelector('.store-header .main-menu');
+    var m = document.querySelector('.store-header .main-menu') || document.querySelector('.main-menu');
     if (!m) return false;
-    if (OUJ.designUrl && !m.querySelector('.oj-nav')) m.insertBefore(el('<li class="oj-nav root-level"><a href="' + OUJ.designUrl + '"><span>نسّق مسباحك</span></a></li>'), m.firstChild);
+    if (OUJ.designUrl && !m.querySelector('.oj-nav')) m.insertBefore(el('<li class="oj-nav root-level"><a href="' + OUJ.designUrl + '"><span style="font-weight:700">نسّق مسباحك</span></a></li>'), m.firstChild);
     return true;
   }
   // لو المتجر على رابط فرعي (مثل معاينة سلة) نضيفه للروابط
