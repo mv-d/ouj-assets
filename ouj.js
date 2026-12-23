@@ -7,7 +7,7 @@
   'use strict';
   var OUJ = {
     // رابط مجلد الصور بعد رفعه (لازم ينتهي بـ /)
-    assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@7e8c883937544dbfef42a9d7af731090e4e33be7/assets/',
+    assets: 'https://cdn.jsdelivr.net/gh/mv-d/ouj-assets@ecb7b1252365c6c3d2177a9e22ff710b1272a7fd/assets/',
     // رقم منتج «نسّق مسباحك» ورابطه في متجرك
     designId: '784248058', designUrl: '/نسق-مسباحك/p784248058',
     // رابط منتج صندوق DIY (اتركه فاضي = زر «اسألنا عن الصندوق»)
@@ -124,7 +124,7 @@
       '<ul class="oj-ticks"><li>خرز المسباح</li><li>خيط وفواصل</li><li>شاهد وكركوشة</li></ul>' +
       (OUJ.kitUrl && !OUJ.kitSoon ? '<div class="oj-row"><a class="oj-btn" href="' + OUJ.kitUrl + '">اطلب الصندوق</a></div>' : '') + '</div></section>' +
 
-      '<section class="oj-duo oj-flip" id="oj-meet"><img loading="lazy" src="' + A('cafe.webp') + '" alt="مسباح فاتوران حول فنجال قهوة على طاولة خشب"><div class="oj-duo-t"><h2>المسباح يجمعنا</h2>' +
+      '<section class="oj-duo oj-flip" id="oj-meet"><img loading="lazy" src="' + A('espresso.webp') + '" style="aspect-ratio:1/1;object-position:50% 55%" alt="مسباح أبيض وأصفر جنب فنجال إسبريسو على صينية معدن"><div class="oj-duo-t"><h2>المسباح يجمعنا</h2>' +
       '<ul class="oj-ev">' + OUJ.events.map(function (e) { return '<li><h3>' + e.name + SOON(e.soon) + '</h3><p>' + e.text + '</p>' + (e.url && !e.soon ? '<a class="oj-lnk" href="' + e.url + '">احجز مكانك</a>' : '') + '</li>'; }).join('') + '</ul>' +
       '<div class="oj-row"><a class="oj-btn oj-dark" href="' + OUJ.instagram + '">تابع المواعيد في إنستغرام</a></div></div></section>' +
 
